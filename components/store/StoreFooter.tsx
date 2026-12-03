@@ -1,0 +1,58 @@
+import Link from "next/link";
+
+export function StoreFooter() {
+  return (
+    <footer className="mt-auto border-t border-line bg-soil text-[#f0ebe3]">
+      <div className="grid w-full gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+        <div>
+          <p className="font-display text-3xl">Sabjiwala</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#d7cfc4]">
+            Organic vegetables and garden seeds, packed fresh and delivered by
+            our own partners — no third-party logistics.
+          </p>
+        </div>
+        <div>
+          <p className="text-xs uppercase tracking-[0.14em] text-[#b9ad9c]">
+            Explore
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <Link href="/shop">All products</Link>
+            </li>
+            <li>
+              <Link href="/shop?type=vegetable">Vegetables</Link>
+            </li>
+            <li>
+              <Link href="/shop?type=seed">Seeds</Link>
+            </li>
+            <li>
+              <Link href="/orders">Track order</Link>
+            </li>
+            <li>
+              <Link href="/about">About</Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs uppercase tracking-[0.14em] text-[#b9ad9c]">
+            Panels
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <Link href="/admin">Admin</Link>
+            </li>
+            <li>
+              <Link href="/partner">Delivery partner</Link>
+            </li>
+            <li>
+              <Link href="/login">Customer login</Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-[#b9ad9c]">
+        UI preview · Phase 1 · Payments & OTP mock only
+      </div>
+    </footer>
+  );
+}

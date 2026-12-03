@@ -1,26 +1,270 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #eef3ec;
+  --bg-deep: #e2ebdf;
+  --ink: #14261c;
+  --ink-muted: #4a5c50;
+  --leaf: #1f5c3d;
+  --leaf-bright: #2f7a52;
+  --harvest: #c9891a;
+  --soil: #3a2a1f;
+  --line: #c5d2c4;
+  --surface: #f7faf6;
+  --danger: #a33b2c;
+  --radius: 2px;
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-leaf: var(--leaf);
+  --color-leaf-bright: var(--leaf-bright);
+  --color-harvest: var(--harvest);
+  --color-soil: var(--soil);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-karla);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-radius: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-karla), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--leaf) 28%, white);
+  color: var(--ink);
+}
+
+/*
+ * Kill the browser default scrollbar (no layout width / no shift).
+ * App scrolling uses .overlay-scroll only.
+ */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Custom overlay scroller — floats over content */
+.overlay-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--leaf) 55%, transparent) transparent;
+}
+
+.overlay-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.overlay-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overlay-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--leaf) 40%, transparent);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
+
+.overlay-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--leaf) 70%, transparent);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
+
+.overlay-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pan-slow {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(-2%, 1%, 0);
+  }
+}
+
+.anim-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-rise-delay {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.anim-fade {
+  animation: fade-in 1s ease both;
+}
+
+.hero-pan {
+  animation: pan-slow 18s ease-in-out alternate infinite;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.store-shell {
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #d7e8d4 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #e8dfc8 0%, transparent 50%),
+    var(--bg);
+}
+
+.admin-shell {
+  min-height: 100%;
+  background: #f3f5f2;
+  color: var(--ink);
+}
+
+.partner-shell {
+  min-height: 100%;
+  background: #f0f2ef;
+  color: var(--ink);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.7rem 0.85rem;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--leaf);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--leaf);
+  color: #f5faf4;
+}
+
+.btn-primary:hover {
+  background: var(--leaf-bright);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #f5faf4;
+}
+
+.btn-dark:hover {
+  background: #243529;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn-harvest {
+  background: var(--harvest);
+  color: #1a1408;
+}
+
+.btn-harvest:hover {
+  filter: brightness(1.05);
+}
+
+.table-grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-grid th,
+.table-grid td {
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table-grid th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 600;
 }
