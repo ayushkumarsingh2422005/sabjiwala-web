@@ -6,7 +6,7 @@ export function PartnerNav() {
       <div className="flex h-14 w-full items-center justify-between px-4 sm:px-6 lg:px-8">
         <div>
           <Link href="/partner" className="font-display text-xl text-ink">
-            Sabjiwala
+            Nakai Organic
           </Link>
           <span className="ml-2 text-xs uppercase tracking-[0.12em] text-ink-muted">
             Partner

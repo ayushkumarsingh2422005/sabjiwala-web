@@ -142,7 +142,7 @@ function HeaderInner() {
             href="/"
             className="font-display text-2xl tracking-tight text-ink"
           >
-            Sabjiwala
+            Nakai Organic
           </Link>
         </div>
 

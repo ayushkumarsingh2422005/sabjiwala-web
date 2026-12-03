@@ -14,7 +14,7 @@ export function AdminNav() {
     <aside className="flex w-full flex-col border-b border-line bg-[#e8eee6] md:w-56 md:border-b-0 md:border-r">
       <div className="border-b border-line px-5 py-5">
         <Link href="/admin" className="font-display text-2xl text-ink">
-          Sabjiwala
+          Nakai Organic
         </Link>
         <p className="mt-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
           Admin

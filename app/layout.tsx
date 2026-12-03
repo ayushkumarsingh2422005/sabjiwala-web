@@ -15,11 +15,11 @@ const karla = Karla({
 
 export const metadata: Metadata = {
   title: {
-    default: "Sabjiwala — Organic vegetables & seeds",
-    template: "%s · Sabjiwala",
+    default: "Nakai Organic — Vegetables & seeds",
+    template: "%s · Nakai Organic",
   },
   description:
-    "Fresh organic vegetables and garden seeds, delivered by Sabjiwala's own partners.",
+    "Fresh organic vegetables and garden seeds from Nakai Organic. Shop at nakaiseed.com.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

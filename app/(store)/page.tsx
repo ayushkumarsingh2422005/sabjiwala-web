@@ -81,7 +81,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#c5e0d0] sm:text-lg">
               No synthetic pesticides. No mystery sourcing. Every vegetable and
-              seed packet on Sabjiwala is grown and packed the clean way.
+              seed packet on Nakai Organic is grown and packed the clean way.
             </p>
           </div>
           <Link
@@ -103,7 +103,7 @@ export default function HomePage() {
             },
             {
               title: "Our partners only",
-              copy: "No third-party courier. Sabjiwala partners pack and deliver themselves.",
+              copy: "No third-party courier. Nakai Organic partners pack and deliver themselves.",
             },
             {
               title: "Pay with Razorpay",

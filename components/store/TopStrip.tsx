@@ -7,7 +7,7 @@ const ADMIN_PHONE =
   process.env.NEXT_PUBLIC_ADMIN_PHONE ||
   "9999999999";
 const SUPPORT_EMAIL =
-  process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "hello@sabjiwala.local";
+  process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "hello@nakaiseed.com";
 
 function formatPhone(phone: string) {
   const digits = phone.replace(/\D/g, "").slice(-10);

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sabjiwala sells organic vegetables and garden seeds, delivered by our own partners.",
+    "Nakai Organic sells organic vegetables and garden seeds, delivered by our own partners.",
 };
 
 export default function AboutPage() {
@@ -18,8 +18,8 @@ export default function AboutPage() {
         Our own delivery.
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
-        Sabjiwala is a direct organic marketplace for vegetables and kitchen-garden
-        seeds. We pack orders in-house and send them with Sabjiwala delivery
+        Nakai Organic is a direct organic marketplace for vegetables and kitchen-garden
+        seeds. We pack orders in-house and send them with Nakai Organic delivery
         partners — no external courier.
       </p>
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
               via Razorpay
             </li>
             <li className="border-t border-line pt-4">
-              <span className="text-harvest">03</span> · A Sabjiwala partner
+              <span className="text-harvest">03</span> · A Nakai Organic partner
               picks up and delivers to your door
             </li>
           </ol>

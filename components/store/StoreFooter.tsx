@@ -5,7 +5,7 @@ export function StoreFooter() {
     <footer className="mt-auto border-t border-line bg-soil text-[#f0ebe3]">
       <div className="grid w-full gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
-          <p className="font-display text-3xl">Sabjiwala</p>
+          <p className="font-display text-3xl">Nakai Organic</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#d7cfc4]">
             Organic vegetables and garden seeds, packed fresh and delivered by
             our own partners — no third-party logistics.

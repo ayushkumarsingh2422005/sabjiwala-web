@@ -1,27 +1,27 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  NEXT_PUBLIC_APP_NAME: z.string().default("Sabjiwala"),
-  NEXT_PUBLIC_APP_URL: z.string().default("http://localhost:3000"),
+  NEXT_PUBLIC_APP_NAME: z.string().default("Nakai Organic"),
+  NEXT_PUBLIC_APP_URL: z.string().default("https://nakaiseed.com"),
   MONGODB_URI: z.string().min(1),
   AUTH_SECRET: z.string().min(16),
   BREVO_API_KEY: z.string().optional().default(""),
-  BREVO_SENDER_EMAIL: z.string().optional().default("noreply@example.com"),
-  BREVO_SENDER_NAME: z.string().optional().default("Sabjiwala"),
+  BREVO_SENDER_EMAIL: z.string().optional().default("noreply@nakaiseed.com"),
+  BREVO_SENDER_NAME: z.string().optional().default("Nakai Organic"),
   BREVO_MOCK: z
     .union([z.string(), z.undefined()])
     .transform((v) => v !== "false"),
   CLOUDINARY_CLOUD_NAME: z.string().optional().default(""),
   CLOUDINARY_API_KEY: z.string().optional().default(""),
   CLOUDINARY_API_SECRET: z.string().optional().default(""),
-  CLOUDINARY_FOLDER: z.string().optional().default("sabjiwala"),
+  CLOUDINARY_FOLDER: z.string().optional().default("nakaiseed"),
   RAZORPAY_KEY_ID: z.string().optional().default(""),
   RAZORPAY_KEY_SECRET: z.string().optional().default(""),
   NEXT_PUBLIC_RAZORPAY_KEY_ID: z.string().optional().default(""),
   TELEGRAM_BOT_TOKEN: z.string().optional().default(""),
   TELEGRAM_ADMIN_CHAT_ID: z.string().optional().default(""),
   ADMIN_PHONE: z.string().optional().default("9999999999"),
-  ADMIN_NAME: z.string().optional().default("Sabjiwala Admin"),
+  ADMIN_NAME: z.string().optional().default("Nakai Organic Admin"),
   ADMIN_PASSWORD: z.string().optional().default("admin123"),
 });
 

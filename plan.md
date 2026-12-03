@@ -1,4 +1,4 @@
-# Sabjiwala — Build Plan
+# Nakai Organic — Build Plan
 
 Organic vegetables + seeds marketplace. In-house delivery only (no 3PL).  
 Stack: **Next.js 16**, **MongoDB**, **Cloudinary**, **Brevo**, **Razorpay**, **Telegram Bot**.  

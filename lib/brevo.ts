@@ -20,8 +20,8 @@ export async function sendOtpEmail(phone: string, code: string) {
         email: env.BREVO_SENDER_EMAIL,
       },
       to: [{ email: env.BREVO_SENDER_EMAIL, name: `User ${phone}` }],
-      subject: `${code} is your Sabjiwala OTP`,
-      htmlContent: `<p>Your Sabjiwala login OTP for <strong>${phone}</strong> is <strong>${code}</strong>.</p><p>Valid for 10 minutes.</p>`,
+      subject: `${code} is your Nakai Organic OTP`,
+      htmlContent: `<p>Your Nakai Organic login OTP for <strong>${phone}</strong> is <strong>${code}</strong>.</p><p>Valid for 10 minutes.</p>`,
     }),
   });
 

@@ -17,7 +17,7 @@ async function main() {
 
   const adminPhone = (process.env.ADMIN_PHONE || "9999999999").replace(/\D/g, "").slice(-10);
   const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
-  const adminName = process.env.ADMIN_NAME || "Sabjiwala Admin";
+  const adminName = process.env.ADMIN_NAME || "Nakai Organic Admin";
 
   const passwordHash = await bcrypt.hash(adminPassword, 10);
   const admin = await User.findOneAndUpdate(
@@ -95,7 +95,7 @@ async function main() {
       deliveryFee: 30,
       codFee: 20,
       serviceAreas: "Indore — North, Central, South",
-      businessName: "Sabjiwala",
+      businessName: "Nakai Organic",
     },
     { upsert: true },
   );

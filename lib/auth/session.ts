@@ -9,7 +9,7 @@ export type SessionUser = {
   name?: string;
 };
 
-const COOKIE = "sabjiwala_session";
+const COOKIE = "nakai_session";
 
 function secretKey() {
   return new TextEncoder().encode(getEnv().AUTH_SECRET);

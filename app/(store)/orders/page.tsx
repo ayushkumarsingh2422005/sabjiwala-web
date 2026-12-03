@@ -10,7 +10,7 @@ export default function OrdersPage() {
     <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="font-display text-5xl text-ink">Your orders</h1>
       <p className="mt-2 text-ink-muted">
-        Track deliveries from Sabjiwala partners
+        Track deliveries from Nakai Organic partners
       </p>
 
       <div className="mt-10 space-y-4">

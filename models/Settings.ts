@@ -8,7 +8,7 @@ const SettingsSchema = new Schema(
     codFee: { type: Number, default: 20 },
     serviceAreas: { type: String, default: "Indore — North, Central, South" },
     telegramChatId: { type: String, default: "" },
-    businessName: { type: String, default: "Sabjiwala" },
+    businessName: { type: String, default: "Nakai Organic" },
   },
   { timestamps: true },
 );
