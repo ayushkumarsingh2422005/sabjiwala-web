@@ -1,4 +1,4 @@
-import { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, model, type InferSchemaType } from "mongoose";
 
 const OrderItemSchema = new Schema(
   {
@@ -7,6 +7,15 @@ const OrderItemSchema = new Schema(
     unit: { type: String, required: true },
     price: { type: Number, required: true },
     qty: { type: Number, required: true, min: 1 },
+  },
+  { _id: false },
+);
+
+const StatusEventSchema = new Schema(
+  {
+    status: { type: String, required: true },
+    at: { type: Date, required: true, default: Date.now },
+    note: { type: String, default: "" },
   },
   { _id: false },
 );
@@ -60,6 +69,10 @@ const OrderSchema = new Schema(
       index: true,
     },
     partnerId: { type: Schema.Types.ObjectId, ref: "Partner", default: null },
+    /** Shown in customer app — share with partner only on receipt */
+    deliveryOtp: { type: String, default: "" },
+    deliveryOtpVerifiedAt: { type: Date, default: null },
+    statusHistory: { type: [StatusEventSchema], default: [] },
     notes: { type: String, default: "" },
   },
   { timestamps: true },
@@ -67,4 +80,8 @@ const OrderSchema = new Schema(
 
 export type OrderDoc = InferSchemaType<typeof OrderSchema> & { _id: string };
 
-export const Order = models.Order || model("Order", OrderSchema);
+// Recompile in dev so newly added paths (e.g. deliveryOtp) are not stripped on save
+if (mongoose.models.Order) {
+  delete mongoose.models.Order;
+}
+export const Order = model("Order", OrderSchema);

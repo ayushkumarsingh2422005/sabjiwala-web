@@ -41,7 +41,12 @@ function LoginForm() {
       const data = await res.json();
       if (!data.ok) throw new Error(data.message || "Failed");
       toast.success(mode === "login" ? "Logged in" : "Account created");
-      router.push("/orders");
+      const next = searchParams.get("next");
+      const safeNext =
+        next && next.startsWith("/") && !next.startsWith("//")
+          ? next
+          : "/orders";
+      router.push(safeNext);
       router.refresh();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed");
@@ -56,7 +61,7 @@ function LoginForm() {
         <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
           Customer access
         </p>
-        <h1 className="mt-2 font-display text-5xl text-ink">
+        <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl md:text-5xl">
           {mode === "login" ? "Login" : "Create account"}
         </h1>
 

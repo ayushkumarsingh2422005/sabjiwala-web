@@ -35,13 +35,15 @@ export default function PartnerLoginPage() {
   }
 
   return (
-    <div className="flex min-h-[70vh] flex-col justify-center">
-      <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
+    <div className="w-full max-w-lg">
+      <p className="text-center text-xs uppercase tracking-[0.16em] text-ink-muted">
         Delivery partner
       </p>
-      <h1 className="mt-2 font-display text-4xl text-ink">Sign in</h1>
+      <h1 className="mt-2 text-center font-display text-2xl text-ink sm:text-3xl md:text-4xl">
+        Sign in
+      </h1>
 
-      <div className="mt-8 max-w-sm border border-line bg-white p-6">
+      <div className="mt-8 border border-line bg-white p-6">
         <label className="text-sm font-medium" htmlFor="p-email">
           Email
         </label>

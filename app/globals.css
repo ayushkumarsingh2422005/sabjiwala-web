@@ -305,9 +305,16 @@ body::-webkit-scrollbar {
 .table-grid th,
 .table-grid td {
   text-align: left;
-  padding: 0.85rem 0.75rem;
+  padding: 0.7rem 0.6rem;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
+}
+
+@media (min-width: 640px) {
+  .table-grid th,
+  .table-grid td {
+    padding: 0.85rem 0.75rem;
+  }
 }
 
 .table-grid th {

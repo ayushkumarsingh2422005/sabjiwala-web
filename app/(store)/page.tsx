@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductTile } from "@/components/store/ProductTile";
-import { formatInr, products } from "@/lib/mock-data";
+import { listProducts } from "@/lib/catalog";
+import { formatInr } from "@/lib/money";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await listProducts();
   const vegetables = products.filter((p) => p.type === "vegetable");
   const seeds = products.filter((p) => p.type === "seed");
-  const picks = [products[0], products[2], products[9], products[6]].filter(
-    Boolean,
-  );
+  const picks = products.slice(0, 4);
 
   return (
     <>

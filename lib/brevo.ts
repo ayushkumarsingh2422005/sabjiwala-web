@@ -137,11 +137,30 @@ export async function sendWelcomeMail(opts: {
   });
 }
 
+function otpHtmlBlock(deliveryOtp?: string) {
+  if (!deliveryOtp) return "";
+  return `<p style="margin:20px 0;padding:14px 16px;background:#f1f8f3;border:1px solid #b7d4c2;">
+        <strong>Delivery OTP:</strong>
+        <span style="font-size:22px;letter-spacing:0.2em;font-weight:700;">${deliveryOtp}</span><br/>
+        <span style="font-size:13px;color:#4a5c50;">Share this OTP with the delivery partner only after you receive your order.</span>
+      </p>`;
+}
+
+function trackCta(ordersUrl: string) {
+  return `<p style="margin:24px 0;">
+          <a href="${ordersUrl}"
+             style="display:inline-block;background:#1f5c3d;color:#f5faf4;text-decoration:none;padding:12px 18px;font-weight:600;">
+            Track order
+          </a>
+        </p>`;
+}
+
 export async function sendOrderConfirmMail(opts: {
   toEmail: string;
   toName?: string;
   orderId: string;
   totalLabel: string;
+  deliveryOtp?: string;
 }) {
   const name = opts.toName?.trim();
   const env = getEnv();
@@ -157,12 +176,82 @@ export async function sendOrderConfirmMail(opts: {
         <p>Hi${name ? ` ${name}` : ""},</p>
         <p>Thanks for ordering with Nakai Organic.</p>
         <p><strong>Order:</strong> ${opts.orderId}<br/><strong>Total:</strong> ${opts.totalLabel}</p>
-        <p style="margin:24px 0;">
-          <a href="${ordersUrl}"
-             style="display:inline-block;background:#1f5c3d;color:#f5faf4;text-decoration:none;padding:12px 18px;font-weight:600;">
-            Track order
-          </a>
-        </p>
+        ${otpHtmlBlock(opts.deliveryOtp)}
+        ${trackCta(ordersUrl)}
+      `,
+    ),
+  });
+}
+
+const STATUS_COPY: Record<
+  string,
+  { title: string; subject: string; body: string; showOtp?: boolean }
+> = {
+  Assigned: {
+    title: "Partner assigned",
+    subject: "Partner assigned",
+    body: "A delivery partner has been assigned to your order and will pick it up soon.",
+  },
+  Picked: {
+    title: "Order picked up",
+    subject: "Order picked up",
+    body: "Your order has been picked up and is being prepared for delivery.",
+  },
+  "Out for Delivery": {
+    title: "Out for delivery",
+    subject: "Out for delivery",
+    body: "Your order is on the way. Please keep your delivery OTP ready — share it only after you receive the order.",
+    showOtp: true,
+  },
+  Delivered: {
+    title: "Delivered",
+    subject: "Order delivered",
+    body: "Your order has been delivered. Thank you for shopping with Nakai Organic.",
+  },
+  Cancelled: {
+    title: "Order cancelled",
+    subject: "Order cancelled",
+    body: "Your order has been cancelled. If you paid online, a refund will be processed where applicable.",
+  },
+  Failed: {
+    title: "Delivery failed",
+    subject: "Delivery attempt failed",
+    body: "We could not complete delivery. Our team will follow up — you can also reach us from your orders page.",
+  },
+};
+
+export async function sendOrderStatusMail(opts: {
+  toEmail: string;
+  toName?: string;
+  orderId: string;
+  status: string;
+  deliveryOtp?: string;
+  extraNote?: string;
+}) {
+  const copy = STATUS_COPY[opts.status];
+  if (!copy) return { mocked: true as const, skipped: true as const };
+
+  const name = opts.toName?.trim();
+  const env = getEnv();
+  const ordersUrl = `${env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/orders`;
+  const note = opts.extraNote?.trim()
+    ? `<p style="font-size:13px;color:#4a5c50;"><strong>Note:</strong> ${opts.extraNote.trim()}</p>`
+    : "";
+
+  return sendTransactionalMail({
+    toEmail: opts.toEmail,
+    toName: name,
+    subject: `${copy.subject} · ${opts.orderId}`,
+    tags: ["order-status", opts.status.toLowerCase().replace(/\s+/g, "-")],
+    html: wrapHtml(
+      copy.title,
+      `
+        <p>Hi${name ? ` ${name}` : ""},</p>
+        <p>${copy.body}</p>
+        <p><strong>Order:</strong> ${opts.orderId}<br/><strong>Status:</strong> ${opts.status}</p>
+        ${copy.showOtp ? otpHtmlBlock(opts.deliveryOtp) : ""}
+        ${note}
+        ${trackCta(ordersUrl)}
       `,
     ),
   });

@@ -87,7 +87,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
 export function ShopSkeleton() {
   return (
     <div className="flex h-full min-h-0 gap-0">
-      <aside className="hidden w-56 shrink-0 border-r border-line p-4 md:block">
+      <aside className="hidden w-64 shrink-0 border-r border-line p-4 lg:block">
         <Skeleton className="mb-4 h-4 w-20" />
         <div className="space-y-2">
           {Array.from({ length: 5 }).map((_, i) => (

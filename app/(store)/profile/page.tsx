@@ -35,7 +35,7 @@ const empty: Profile = {
   addressLine1: "",
   addressLine2: "",
   city: "",
-  state: "",
+  state: "Madhya Pradesh",
   pincode: "",
 };
 
@@ -45,6 +45,7 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [profile, setProfile] = useState<Profile>(empty);
+  const [states, setStates] = useState<string[]>(["Madhya Pradesh"]);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
@@ -52,13 +53,27 @@ export default function ProfilePage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/account/profile");
-        const data = await res.json();
+        const [profileRes, settingsRes] = await Promise.all([
+          fetch("/api/account/profile"),
+          fetch("/api/settings/public"),
+        ]);
+        const data = await profileRes.json();
+        const settings = await settingsRes.json();
         if (!data.ok) {
           router.replace("/login");
           return;
         }
-        if (!cancelled) setProfile(data.user);
+        if (!cancelled) {
+          const user = data.user as Profile;
+          setProfile({
+            ...user,
+            city: user.city || "",
+            state: user.state || "Madhya Pradesh",
+          });
+          if (settings.ok && Array.isArray(settings.states) && settings.states.length) {
+            setStates(settings.states);
+          }
+        }
       } catch {
         if (!cancelled) router.replace("/login");
       } finally {
@@ -113,44 +128,8 @@ export default function ProfilePage() {
   if (loading) return <PageLoader label="Loading profile" />;
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-4xl text-ink">Profile</h1>
-        <button
-          type="button"
-          onClick={logout}
-          className="btn-logout inline-flex items-center gap-1.5"
-        >
-          <FiLogOut size={14} aria-hidden />
-          Log out
-        </button>
-      </div>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <Link
-          href="/orders"
-          className="inline-flex items-center gap-2 border border-line bg-white px-4 py-3 text-sm hover:border-leaf"
-        >
-          <FiClipboard size={16} aria-hidden />
-          My orders
-        </Link>
-        <Link
-          href="/shop"
-          className="inline-flex items-center gap-2 border border-line bg-white px-4 py-3 text-sm hover:border-leaf"
-        >
-          <FiShoppingBag size={16} aria-hidden />
-          Continue shopping
-        </Link>
-        <Link
-          href="/cart"
-          className="inline-flex items-center gap-2 border border-line bg-white px-4 py-3 text-sm hover:border-leaf"
-        >
-          <FiShoppingCart size={16} aria-hidden />
-          Cart
-        </Link>
-      </div>
-
-      <section className="mt-8 border border-line bg-white p-5 sm:p-6">
+    <div className="mx-auto w-full max-w-3xl px-3 py-6 sm:px-6 sm:py-10 lg:px-8">
+      <section className="border border-line bg-white p-5 sm:p-6">
         <h2 className="flex items-center gap-2 font-display text-2xl">
           <FiUser size={18} aria-hidden />
           Account
@@ -210,30 +189,47 @@ export default function ProfilePage() {
             }
           />
           <div className="grid gap-3 sm:grid-cols-3">
-            <input
-              className="input-field"
-              placeholder="City"
-              value={profile.city}
-              onChange={(e) =>
-                setProfile((p) => ({ ...p, city: e.target.value }))
-              }
-            />
-            <input
-              className="input-field"
-              placeholder="State"
-              value={profile.state}
-              onChange={(e) =>
-                setProfile((p) => ({ ...p, state: e.target.value }))
-              }
-            />
-            <input
-              className="input-field"
-              placeholder="PIN code"
-              value={profile.pincode}
-              onChange={(e) =>
-                setProfile((p) => ({ ...p, pincode: e.target.value }))
-              }
-            />
+            <label className="text-sm">
+              City
+              <input
+                className="input-field mt-1"
+                placeholder="City"
+                value={profile.city}
+                onChange={(e) =>
+                  setProfile((p) => ({ ...p, city: e.target.value }))
+                }
+              />
+            </label>
+            <label className="text-sm">
+              State
+              <select
+                className="input-field mt-1"
+                value={profile.state}
+                onChange={(e) =>
+                  setProfile((p) => ({ ...p, state: e.target.value }))
+                }
+              >
+                {states.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-sm">
+              PIN code
+              <input
+                className="input-field mt-1"
+                placeholder="452001"
+                value={profile.pincode}
+                onChange={(e) =>
+                  setProfile((p) => ({
+                    ...p,
+                    pincode: e.target.value.replace(/\D/g, "").slice(0, 6),
+                  }))
+                }
+              />
+            </label>
           </div>
         </div>
       </section>
@@ -283,6 +279,38 @@ export default function ProfilePage() {
             <Spinner size="sm" className="border-white/30 border-t-white" />
           )}
           {saving ? "Saving…" : "Save profile"}
+        </button>
+      </div>
+
+      <div className="mt-10 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
+        <Link
+          href="/orders"
+          className="inline-flex items-center gap-2 border border-line bg-white px-4 py-3 text-sm hover:border-leaf"
+        >
+          <FiClipboard size={16} aria-hidden />
+          My orders
+        </Link>
+        <Link
+          href="/cart"
+          className="inline-flex items-center gap-2 border border-line bg-white px-4 py-3 text-sm hover:border-leaf"
+        >
+          <FiShoppingCart size={16} aria-hidden />
+          Cart
+        </Link>
+        <Link
+          href="/shop"
+          className="inline-flex items-center gap-2 border border-line bg-white px-4 py-3 text-sm hover:border-leaf"
+        >
+          <FiShoppingBag size={16} aria-hidden />
+          Continue shopping
+        </Link>
+        <button
+          type="button"
+          onClick={logout}
+          className="btn-logout inline-flex items-center justify-center gap-1.5"
+        >
+          <FiLogOut size={14} aria-hidden />
+          Log out
         </button>
       </div>
     </div>

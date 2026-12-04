@@ -13,29 +13,38 @@ export default function PartnerLayout({
   const pathname = usePathname();
   const router = useRouter();
   const isLogin = pathname === "/partner/login";
-  const [ready, setReady] = useState(isLogin);
+  const [ready, setReady] = useState(false);
   const [name, setName] = useState("");
 
   useEffect(() => {
-    if (isLogin) {
-      setReady(true);
-      return;
-    }
-
     let cancelled = false;
     (async () => {
       try {
         const res = await fetch("/api/auth/me");
         const data = await res.json();
         if (cancelled) return;
-        if (!data.ok || data.user?.role !== "partner") {
+
+        const isPartner = Boolean(data.ok && data.user?.role === "partner");
+
+        if (isLogin) {
+          if (isPartner) {
+            router.replace("/partner");
+            return;
+          }
+          setReady(true);
+          return;
+        }
+
+        if (!isPartner) {
           router.replace("/partner/login");
           return;
         }
         setName(data.user.name || data.user.email || "");
         setReady(true);
       } catch {
-        if (!cancelled) router.replace("/partner/login");
+        if (cancelled) return;
+        if (isLogin) setReady(true);
+        else router.replace("/partner/login");
       }
     })();
 
@@ -43,14 +52,6 @@ export default function PartnerLayout({
       cancelled = true;
     };
   }, [isLogin, pathname, router]);
-
-  if (isLogin) {
-    return (
-      <div className="partner-shell overlay-scroll h-dvh overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
-        {children}
-      </div>
-    );
-  }
 
   if (!ready) {
     return (
@@ -60,10 +61,18 @@ export default function PartnerLayout({
     );
   }
 
+  if (isLogin) {
+    return (
+      <div className="partner-shell flex h-dvh items-center justify-center overflow-x-hidden px-4 py-8 sm:px-6">
+        {children}
+      </div>
+    );
+  }
+
   return (
     <div className="partner-shell flex h-dvh flex-col overflow-hidden">
       <PartnerNav displayName={name} />
-      <main className="overlay-scroll min-h-0 w-full flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="overlay-scroll min-h-0 w-full min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
         {children}
       </main>
     </div>

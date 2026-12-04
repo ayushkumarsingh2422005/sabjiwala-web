@@ -112,36 +112,40 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 - [x] MongoDB connected · `/api/health` green
 - **Exit met:** foundation ready for Phase 3
 
-### Phase 3 — Catalog & Inventory
+### Phase 3 — Catalog & Inventory ✅ COMPLETE
 
-- Public catalog + search/filter
-- Admin product & category CRUD
-- Stock management + low-stock
-- Cloudinary images on products
-- **Exit:** browse + manage catalog end-to-end
+- [x] Public catalog from Mongo + filters/sort
+- [x] Admin product CRUD (modal) + soft delete
+- [x] Stock management + low-stock (Inventory)
+- [x] Cloudinary upload API for product images
+- [ ] Category admin UI (types vegetable/seed seeded)
+- **Exit met:** browse + manage catalog end-to-end
 
-### Phase 4 — Cart, Checkout & Payments
+### Phase 4 — Cart, Checkout & Payments ✅ COMPLETE
 
-- Cart, addresses, checkout
-- Payment methods (Amazon-style):
-  - **COD** — cash to delivery partner (+ optional COD fee)
+- [x] Cart API + header count + add-to-cart (login required)
+- [x] Checkout with profile address prefill
+- [x] Payment methods (Amazon-style):
+  - **COD** — cash to delivery partner (+ COD fee)
   - **Online via Razorpay** — UPI, credit/debit card, netbanking, wallets
-- Razorpay order create + verify + webhooks (online only)
-- COD orders: skip Paid → Confirmed → assign partner
-- Stock decrement on successful pay / COD confirm
-- Order confirm email (Brevo)
-- Telegram: new order alert (COD vs paid)
-- **Exit:** customer can place COD or online-paid order
+- [x] Razorpay order create + verify + webhook
+- [x] COD → Confirmed; online → Paid → Confirmed
+- [x] Stock decrement on COD place / payment verify
+- [x] Order confirm email (Brevo)
+- [x] Telegram: new order alert
+- [x] Orders page from Mongo
+- **Exit met:** customer can place COD or online-paid order
 
-### Phase 5 — Orders & Delivery Ops
+### Phase 5 — Orders & Delivery Ops ✅ COMPLETE
 
-- Admin order board + assign partner
-- Partner panel: accept status updates
-- Customer order tracking
-- Cancel / fail / refund path (Razorpay refund where needed)
-- Zones, delivery fee, min order
-- Telegram: assign, status, cancel alerts
-- **Exit:** full in-house delivery loop works
+- [x] Admin order board + assign partner
+- [x] Partner panel: status updates (Assigned → … → Delivered/Failed)
+- [x] Customer order tracking + cancel (pre-pickup)
+- [x] Cancel / fail / refund path (Razorpay refund when paid)
+- [x] Zones, delivery fee, min order, COD fee (admin settings)
+- [x] Telegram: assign, status, cancel alerts
+- [x] Admin dashboard from live Mongo stats
+- **Exit met:** full in-house delivery loop works
 
 ### Phase 6 — Hardening & Launch
 
@@ -195,4 +199,4 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 
 ---
 
-*Phase 1–2 complete. Next: Phase 3 — Catalog & Inventory.*
+*Phase 1–5 complete. Next: Phase 6 — Hardening & Launch.*

@@ -49,7 +49,7 @@ function ForgotPasswordForm() {
         <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
           Account
         </p>
-        <h1 className="mt-2 font-display text-5xl text-ink">Reset password</h1>
+        <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl md:text-5xl">Reset password</h1>
 
         <div className="mt-8 border border-line bg-surface p-5 sm:p-6">
           {sent ? (

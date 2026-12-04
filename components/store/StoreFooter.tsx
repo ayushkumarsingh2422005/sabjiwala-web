@@ -3,9 +3,9 @@ import Link from "next/link";
 export function StoreFooter() {
   return (
     <footer className="mt-auto border-t border-line bg-soil text-[#f0ebe3]">
-      <div className="grid w-full gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+      <div className="grid w-full gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
-          <p className="font-display text-3xl">Nakai Organic</p>
+          <p className="font-display text-2xl sm:text-3xl">Nakai Organic</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#d7cfc4]">
             Organic vegetables and garden seeds, packed fresh and delivered by
             our own partners — no third-party logistics.

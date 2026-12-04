@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatInr, type Product } from "@/lib/mock-data";
+import { AddToCartButton } from "@/components/store/AddToCartButton";
+import type { CatalogProduct } from "@/lib/catalog";
+import { formatInr } from "@/lib/money";
 
 const shades = [
   "#e7efe4",
@@ -25,11 +27,11 @@ export function ProductTile({
   product,
   priority = false,
 }: {
-  product: Product;
+  product: CatalogProduct;
   priority?: boolean;
 }) {
   return (
-    <article className="group flex flex-col">
+    <article className="group flex min-w-0 flex-col">
       <Link
         href={`/shop/${product.slug}`}
         className="block outline-none focus-visible:ring-2 focus-visible:ring-leaf"
@@ -46,28 +48,30 @@ export function ProductTile({
         </div>
       </Link>
       <div
-        className="flex flex-1 flex-col p-3 sm:p-4"
+        className="flex flex-1 flex-col p-2.5 sm:p-4"
         style={{ backgroundColor: shadeFor(product.id) }}
       >
         <Link
           href={`/shop/${product.slug}`}
-          className="outline-none focus-visible:ring-2 focus-visible:ring-leaf"
+          className="min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-leaf"
         >
-          <h3 className="font-display text-xl leading-tight text-ink transition-colors group-hover:text-leaf">
+          <h3 className="line-clamp-2 font-display text-base leading-tight text-ink transition-colors group-hover:text-leaf sm:text-xl">
             {product.name}
           </h3>
-          <p className="mt-1 text-sm text-ink-muted">per {product.unit}</p>
+          <p className="mt-0.5 text-xs text-ink-muted sm:mt-1 sm:text-sm">
+            per {product.unit}
+          </p>
         </Link>
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <p className="text-base font-semibold text-ink">
+        <div className="mt-2 flex flex-col gap-2 sm:mt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+          <p className="text-sm font-semibold text-ink sm:text-base">
             {formatInr(product.price)}
           </p>
-          <Link
-            href="/cart"
-            className="btn btn-primary px-3 py-2 text-xs sm:text-sm"
-          >
-            Add
-          </Link>
+          <AddToCartButton
+            productId={product.id}
+            disabled={product.stock < 1}
+            label={product.stock < 1 ? "Sold out" : "Add"}
+            className="btn btn-primary w-full px-2 py-1.5 text-xs sm:w-auto sm:px-3 sm:py-2 sm:text-sm"
+          />
         </div>
       </div>
     </article>

@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
       <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">About</p>
-      <h1 className="mt-2 font-display text-5xl text-ink sm:text-6xl">
+      <h1 className="mt-2 font-display text-3xl text-ink sm:text-5xl md:text-6xl">
         Fresh produce.
         <br />
         Our own delivery.
@@ -23,7 +23,7 @@ export default function AboutPage() {
         partners — no external courier.
       </p>
 
-      <div className="relative mt-12 aspect-[21/9] min-h-[220px] overflow-hidden bg-bg-deep">
+      <div className="relative mt-12 aspect-[16/10] min-h-[180px] overflow-hidden bg-bg-deep sm:aspect-[21/9] sm:min-h-[220px]">
         <Image
           src="/products/market-veg.jpg"
           alt="Fresh market vegetables"

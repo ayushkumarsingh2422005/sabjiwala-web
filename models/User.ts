@@ -18,6 +18,7 @@ const UserSchema = new Schema(
     city: { type: String, default: "" },
     state: { type: String, default: "" },
     pincode: { type: String, default: "" },
+    zone: { type: String, default: "" },
     role: {
       type: String,
       enum: ["customer", "admin", "partner"],

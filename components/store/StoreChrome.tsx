@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CartProvider } from "@/components/store/CartProvider";
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { StoreHeader } from "@/components/store/StoreHeader";
 import { TopStrip } from "@/components/store/TopStrip";
@@ -67,20 +68,22 @@ export function StoreChrome({ children }: { children: React.ReactNode }) {
   }, [pathname, isShop]);
 
   return (
-    <div
-      ref={shellRef}
-      className="store-shell flex h-dvh flex-col overflow-hidden"
-    >
-      <TopStrip hidden={prHidden} />
-      <StoreHeader />
-      {isShop ? (
-        <main className="min-h-0 flex-1 overflow-hidden">{children}</main>
-      ) : (
-        <div className="overlay-scroll min-h-0 flex-1">
-          <main>{children}</main>
-          <StoreFooter />
-        </div>
-      )}
-    </div>
+    <CartProvider>
+      <div
+        ref={shellRef}
+        className="store-shell flex h-dvh flex-col overflow-hidden"
+      >
+        <TopStrip hidden={prHidden} />
+        <StoreHeader />
+        {isShop ? (
+          <main className="min-h-0 flex-1 overflow-hidden">{children}</main>
+        ) : (
+          <div className="overlay-scroll min-h-0 flex-1">
+            <main>{children}</main>
+            <StoreFooter />
+          </div>
+        )}
+      </div>
+    </CartProvider>
   );
 }

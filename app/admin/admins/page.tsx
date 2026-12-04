@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { FiCheck, FiPlus, FiSlash, FiX } from "react-icons/fi";
 import { AdminModal } from "@/components/admin/AdminModal";
+import { Field } from "@/components/ui/Field";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { Spinner } from "@/components/ui/Spinner";
@@ -92,7 +93,9 @@ export default function AdminAdminsPage() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-4xl text-ink">Admins</h1>
+        <h1 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">
+          Admins
+        </h1>
         <button
           type="button"
           className="btn btn-primary inline-flex items-center gap-1.5 py-2 text-sm"
@@ -159,42 +162,57 @@ export default function AdminAdminsPage() {
         )}
       </div>
 
-      <AdminModal open={open} title="Add admin" onClose={closeModal}>
+      <AdminModal open={open} title="Add admin" onClose={closeModal} size="lg">
         <form
-          className="grid gap-3"
+          className="grid gap-4 sm:grid-cols-2"
           onSubmit={(e) => {
             e.preventDefault();
             createAdmin();
           }}
         >
-          <input
-            className="input-field"
-            placeholder="Full name"
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          />
-          <input
-            className="input-field"
-            type="email"
-            placeholder="Email"
-            required
-            value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          />
-          <input
-            className="input-field"
-            placeholder="Phone (optional)"
-            value={form.phone}
-            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-          />
-          <PasswordInput
-            id="admin-new-pass"
-            value={form.password}
-            onChange={(password) => setForm((f) => ({ ...f, password }))}
-            placeholder="Password (min 6)"
-            autoComplete="new-password"
-          />
-          <div className="mt-2 flex justify-end gap-2">
+          <Field label="Full name" htmlFor="ad-name">
+            <input
+              id="ad-name"
+              className="input-field"
+              placeholder="e.g. Priya Sharma"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+            />
+          </Field>
+          <Field label="Email" htmlFor="ad-email" hint="Login email">
+            <input
+              id="ad-email"
+              className="input-field"
+              type="email"
+              placeholder="admin@email.com"
+              required
+              value={form.email}
+              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+            />
+          </Field>
+          <Field label="Phone" htmlFor="ad-phone" hint="Optional">
+            <input
+              id="ad-phone"
+              className="input-field"
+              placeholder="e.g. 9540995587"
+              value={form.phone}
+              onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+            />
+          </Field>
+          <Field
+            label="Password"
+            htmlFor="admin-new-pass"
+            hint="Minimum 6 characters"
+          >
+            <PasswordInput
+              id="admin-new-pass"
+              value={form.password}
+              onChange={(password) => setForm((f) => ({ ...f, password }))}
+              placeholder="Create a password"
+              autoComplete="new-password"
+            />
+          </Field>
+          <div className="mt-2 flex justify-end gap-2 border-t border-line pt-4 sm:col-span-2">
             <button
               type="button"
               className="btn btn-ghost inline-flex items-center gap-1.5"

@@ -264,13 +264,7 @@ export const partners: Partner[] = [
 export const heroImage =
   "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2000&q=80";
 
-export function formatInr(amount: number) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
+export { formatInr } from "@/lib/money";
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);

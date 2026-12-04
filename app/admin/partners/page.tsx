@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { FiCheck, FiPlus, FiSlash, FiX } from "react-icons/fi";
 import { AdminModal } from "@/components/admin/AdminModal";
+import { Field } from "@/components/ui/Field";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { Spinner } from "@/components/ui/Spinner";
@@ -94,7 +95,9 @@ export default function AdminPartnersPage() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-4xl text-ink">Delivery partners</h1>
+        <h1 className="font-display text-2xl text-ink sm:text-3xl md:text-4xl">
+          Delivery partners
+        </h1>
         <button
           type="button"
           className="btn btn-primary inline-flex items-center gap-1.5 py-2 text-sm"
@@ -165,49 +168,68 @@ export default function AdminPartnersPage() {
         )}
       </div>
 
-      <AdminModal open={open} title="Add partner" onClose={closeModal}>
+      <AdminModal open={open} title="Add partner" onClose={closeModal} size="lg">
         <form
-          className="grid gap-3"
+          className="grid gap-4 sm:grid-cols-2"
           onSubmit={(e) => {
             e.preventDefault();
             createPartner();
           }}
         >
-          <input
-            className="input-field"
-            placeholder="Full name"
-            required
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          />
-          <input
-            className="input-field"
-            type="email"
-            placeholder="Email"
-            required
-            value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          />
-          <input
-            className="input-field"
-            placeholder="Phone"
-            value={form.phone}
-            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-          />
-          <input
-            className="input-field"
-            placeholder="Zone / area"
-            value={form.zone}
-            onChange={(e) => setForm((f) => ({ ...f, zone: e.target.value }))}
-          />
-          <PasswordInput
-            id="partner-new-pass"
-            value={form.password}
-            onChange={(password) => setForm((f) => ({ ...f, password }))}
-            placeholder="Password (min 6)"
-            autoComplete="new-password"
-          />
-          <div className="mt-2 flex justify-end gap-2">
+          <Field label="Full name" htmlFor="pt-name">
+            <input
+              id="pt-name"
+              className="input-field"
+              placeholder="e.g. Vikram Singh"
+              required
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+            />
+          </Field>
+          <Field label="Email" htmlFor="pt-email" hint="Login email">
+            <input
+              id="pt-email"
+              className="input-field"
+              type="email"
+              placeholder="partner@email.com"
+              required
+              value={form.email}
+              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+            />
+          </Field>
+          <Field label="Phone" htmlFor="pt-phone">
+            <input
+              id="pt-phone"
+              className="input-field"
+              placeholder="e.g. 9811122233"
+              value={form.phone}
+              onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+            />
+          </Field>
+          <Field label="Zone / area" htmlFor="pt-zone" hint="Delivery coverage">
+            <input
+              id="pt-zone"
+              className="input-field"
+              placeholder="e.g. North Indore"
+              value={form.zone}
+              onChange={(e) => setForm((f) => ({ ...f, zone: e.target.value }))}
+            />
+          </Field>
+          <Field
+            label="Password"
+            htmlFor="partner-new-pass"
+            hint="Minimum 6 characters"
+            className="sm:col-span-2"
+          >
+            <PasswordInput
+              id="partner-new-pass"
+              value={form.password}
+              onChange={(password) => setForm((f) => ({ ...f, password }))}
+              placeholder="Create a password"
+              autoComplete="new-password"
+            />
+          </Field>
+          <div className="mt-2 flex justify-end gap-2 border-t border-line pt-4 sm:col-span-2">
             <button
               type="button"
               className="btn btn-ghost inline-flex items-center gap-1.5"

@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ProductTile } from "@/components/store/ProductTile";
+import { ShopFiltersShell } from "@/components/store/ShopFiltersShell";
 import { ShopSkeleton } from "@/components/ui/Skeleton";
-import { products, type ProductType } from "@/lib/mock-data";
+import { listProducts, type ProductType } from "@/lib/catalog";
 
 type ShopParams = {
   type?: string;
@@ -51,19 +52,19 @@ async function ShopContent({
   searchParams: Promise<ShopParams>;
 }) {
   const params = await searchParams;
-  const type = params.type as ProductType | undefined;
+  const type =
+    params.type === "vegetable" || params.type === "seed"
+      ? (params.type as ProductType)
+      : undefined;
   const organicOnly = params.organic === "1";
   const maxPrice = params.max ? Number(params.max) : undefined;
 
-  let filtered = [...products];
-  if (type) filtered = filtered.filter((p) => p.type === type);
-  if (organicOnly) filtered = filtered.filter((p) => p.organic);
-  if (maxPrice) filtered = filtered.filter((p) => p.price <= maxPrice);
-
-  const sort = params.sort ?? "default";
-  if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
-  if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
-  if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+  const filtered = await listProducts({
+    type,
+    organic: organicOnly || undefined,
+    maxPrice: maxPrice && !Number.isNaN(maxPrice) ? maxPrice : undefined,
+    sort: params.sort,
+  });
 
   const current: ShopParams = {
     type: params.type,
@@ -72,14 +73,17 @@ async function ShopContent({
     max: params.max,
   };
 
+  const activeFilterCount = [
+    type,
+    organicOnly ? "1" : "",
+    params.max,
+    params.sort,
+  ].filter(Boolean).length;
+
   return (
     <div className="flex h-full flex-col overflow-hidden lg:flex-row">
-      <aside className="overlay-scroll max-h-[40vh] w-full shrink-0 border-b border-line bg-[#e8efe6] px-4 py-5 sm:px-6 lg:max-h-none lg:h-full lg:w-64 lg:border-b-0 lg:border-r lg:px-5 xl:w-72">
-        <p className="text-xs uppercase tracking-[0.14em] text-ink-muted">
-          Filters
-        </p>
-
-        <div className="mt-5">
+      <ShopFiltersShell activeCount={activeFilterCount}>
+        <div>
           <p className="text-sm font-semibold text-ink">Category</p>
           <div className="mt-2 space-y-0.5">
             <FilterLink
@@ -103,7 +107,7 @@ async function ShopContent({
           </div>
         </div>
 
-        <div className="mt-7">
+        <div className="mt-6">
           <p className="text-sm font-semibold text-ink">Quality</p>
           <div className="mt-2 space-y-0.5">
             <FilterLink
@@ -117,7 +121,7 @@ async function ShopContent({
           </div>
         </div>
 
-        <div className="mt-7">
+        <div className="mt-6">
           <p className="text-sm font-semibold text-ink">Max price</p>
           <div className="mt-2 space-y-0.5">
             {[
@@ -137,7 +141,7 @@ async function ShopContent({
           </div>
         </div>
 
-        <div className="mt-7">
+        <div className="mt-6">
           <p className="text-sm font-semibold text-ink">Sort</p>
           <div className="mt-2 space-y-0.5">
             {[
@@ -160,12 +164,12 @@ async function ShopContent({
         {(type || organicOnly || params.max || params.sort) && (
           <Link
             href="/shop"
-            className="mt-8 inline-block text-sm text-leaf underline-offset-4 hover:underline"
+            className="mt-6 inline-block text-sm text-leaf underline-offset-4 hover:underline"
           >
             Clear all
           </Link>
         )}
-      </aside>
+      </ShopFiltersShell>
 
       <div className="overlay-scroll min-h-0 min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex items-baseline justify-between gap-3">

@@ -16,36 +16,41 @@ export function PartnerNav({ displayName }: { displayName?: string }) {
 
   return (
     <header className="border-b border-line bg-[#e6ebe4]">
-      <div className="flex h-14 w-full items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div>
-          <Link href="/partner" className="font-display text-xl text-ink">
+      <div className="flex min-h-14 w-full flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6 lg:px-8">
+        <div className="min-w-0">
+          <Link
+            href="/partner"
+            className="font-display text-lg text-ink sm:text-xl"
+          >
             Nakai Organic
           </Link>
-          <span className="ml-2 text-xs uppercase tracking-[0.12em] text-ink-muted">
+          <span className="ml-2 hidden text-xs uppercase tracking-[0.12em] text-ink-muted sm:inline">
             Partner
           </span>
         </div>
-        <div className="flex items-center gap-3 text-sm">
-          {displayName && (
-            <span className="hidden items-center gap-1.5 text-ink-muted sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-1.5 text-sm sm:gap-3">
+          {displayName ? (
+            <span className="hidden max-w-[8rem] items-center gap-1.5 truncate text-ink-muted md:inline-flex">
               <FiUser size={14} aria-hidden />
               {displayName}
             </span>
-          )}
+          ) : null}
           <button
             type="button"
-            onClick={logout}
-            className="btn-logout inline-flex items-center gap-1.5"
+            onClick={() => void logout()}
+            className="btn-logout inline-flex items-center gap-1.5 px-2.5 py-1.5"
+            aria-label="Log out"
           >
             <FiLogOut size={14} aria-hidden />
-            Log out
+            <span className="hidden sm:inline">Log out</span>
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 border border-leaf px-3 py-1.5 text-sm font-medium text-leaf hover:bg-leaf hover:text-white"
+            className="inline-flex items-center gap-1.5 border border-leaf px-2.5 py-1.5 text-sm font-medium text-leaf hover:bg-leaf hover:text-white"
+            aria-label="Storefront"
           >
             <MdStorefront size={15} aria-hidden />
-            Storefront
+            <span className="hidden sm:inline">Storefront</span>
           </Link>
         </div>
       </div>

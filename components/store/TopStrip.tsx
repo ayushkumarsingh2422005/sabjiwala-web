@@ -27,12 +27,12 @@ export function TopStrip({ hidden = false }: { hidden?: boolean }) {
       }`}
       aria-hidden={hidden}
     >
-      <div className="flex h-9 w-full items-center justify-between gap-3 px-4 text-xs sm:px-6 sm:text-[0.8rem] lg:px-8">
+      <div className="flex h-9 w-full items-center justify-between gap-2 px-3 text-xs sm:gap-3 sm:px-6 sm:text-[0.8rem] lg:px-8">
         <a
           href="https://digicraft.one"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 transition-opacity hover:opacity-90"
+          className="flex min-w-0 items-center gap-1.5 transition-opacity hover:opacity-90 sm:gap-2"
           tabIndex={hidden ? -1 : 0}
         >
           <Image
@@ -40,10 +40,10 @@ export function TopStrip({ hidden = false }: { hidden?: boolean }) {
             alt="Digicraft"
             width={22}
             height={22}
-            className="h-[22px] w-[22px] object-contain"
+            className="h-[22px] w-[22px] shrink-0 object-contain"
           />
-          <span className="tracking-wide">
-            powered by{" "}
+          <span className="truncate tracking-wide">
+            <span className="hidden sm:inline">powered by </span>
             <span className="font-semibold text-[#e8a0ff]">
               <span className="md:hidden">DigiCraft</span>
               <span className="hidden md:inline">
@@ -53,13 +53,13 @@ export function TopStrip({ hidden = false }: { hidden?: boolean }) {
           </span>
         </a>
 
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-5">
           <a
             href={`tel:+91${ADMIN_PHONE.replace(/\D/g, "").slice(-10)}`}
-            className="flex items-center gap-1.5 transition-opacity hover:opacity-90"
+            className="flex items-center gap-1 transition-opacity hover:opacity-90 sm:gap-1.5"
             tabIndex={hidden ? -1 : 0}
           >
-            <span className="text-[#b9a8c9]">Call</span>
+            <span className="hidden text-[#b9a8c9] sm:inline">Call</span>
             <span className="font-medium">{displayPhone}</span>
           </a>
           <a

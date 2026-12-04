@@ -2,13 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { formatInr, getProduct, products } from "@/lib/mock-data";
+import { AddToCartSection } from "@/components/store/AddToCartSection";
 import { ProductTile } from "@/components/store/ProductTile";
 import { ProductDetailSkeleton } from "@/components/ui/Skeleton";
-
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
-}
+import { getProductBySlug, listProducts } from "@/lib/catalog";
+import { formatInr } from "@/lib/money";
 
 async function ProductContent({
   params,
@@ -16,11 +14,11 @@ async function ProductContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const related = products
-    .filter((p) => p.type === product.type && p.id !== product.id)
+  const related = (await listProducts({ type: product.type, limit: 8 }))
+    .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
   return (
@@ -30,7 +28,7 @@ async function ProductContent({
       </Link>
 
       <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-        <div className="relative aspect-square w-full max-w-[320px] shrink-0 overflow-hidden bg-bg-deep sm:max-w-[380px]">
+        <div className="relative mx-auto aspect-square w-full max-w-md shrink-0 overflow-hidden bg-bg-deep lg:mx-0 lg:max-w-[380px]">
           <Image
             src={product.image}
             alt={product.name}
@@ -45,7 +43,9 @@ async function ProductContent({
             {product.organic ? "Certified organic" : "Farm fresh"} ·{" "}
             {product.type}
           </p>
-          <h1 className="mt-3 font-display text-5xl text-ink">{product.name}</h1>
+          <h1 className="mt-3 break-words font-display text-3xl text-ink sm:text-4xl md:text-5xl">
+            {product.name}
+          </h1>
           <p className="mt-4 text-2xl font-semibold text-leaf">
             {formatInr(product.price)}
             <span className="ml-2 text-base font-normal text-ink-muted">
@@ -59,22 +59,10 @@ async function ProductContent({
             In stock: <strong>{product.stock}</strong> {product.unit}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <div className="flex border border-line bg-surface">
-              <button type="button" className="px-4 py-3 text-lg">
-                −
-              </button>
-              <span className="flex w-10 items-center justify-center border-x border-line">
-                1
-              </span>
-              <button type="button" className="px-4 py-3 text-lg">
-                +
-              </button>
-            </div>
-            <Link href="/cart" className="btn btn-primary">
-              Add to cart
-            </Link>
-          </div>
+          <AddToCartSection
+            productId={product.id}
+            maxStock={product.stock}
+          />
         </div>
       </div>
 

@@ -9,6 +9,7 @@ export type PublicProfile = {
   city: string;
   state: string;
   pincode: string;
+  zone: string;
 };
 
 export function toPublicProfile(user: {
@@ -22,6 +23,7 @@ export function toPublicProfile(user: {
   city?: string | null;
   state?: string | null;
   pincode?: string | null;
+  zone?: string | null;
 }): PublicProfile {
   return {
     id: String(user._id),
@@ -34,5 +36,6 @@ export function toPublicProfile(user: {
     city: user.city || "",
     state: user.state || "",
     pincode: user.pincode || "",
+    zone: user.zone || "",
   };
 }

@@ -13,27 +13,36 @@ export default function AdminLayout({
   const pathname = usePathname();
   const router = useRouter();
   const isLogin = pathname === "/admin/login";
-  const [ready, setReady] = useState(isLogin);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (isLogin) {
-      setReady(true);
-      return;
-    }
-
     let cancelled = false;
     (async () => {
       try {
         const res = await fetch("/api/auth/me");
         const data = await res.json();
         if (cancelled) return;
-        if (!data.ok || data.user?.role !== "admin") {
+
+        const isAdmin = Boolean(data.ok && data.user?.role === "admin");
+
+        if (isLogin) {
+          if (isAdmin) {
+            router.replace("/admin");
+            return;
+          }
+          setReady(true);
+          return;
+        }
+
+        if (!isAdmin) {
           router.replace("/admin/login");
           return;
         }
         setReady(true);
       } catch {
-        if (!cancelled) router.replace("/admin/login");
+        if (cancelled) return;
+        if (isLogin) setReady(true);
+        else router.replace("/admin/login");
       }
     })();
 
@@ -41,12 +50,6 @@ export default function AdminLayout({
       cancelled = true;
     };
   }, [isLogin, pathname, router]);
-
-  if (isLogin) {
-    return (
-      <div className="overlay-scroll h-dvh overflow-x-hidden">{children}</div>
-    );
-  }
 
   if (!ready) {
     return (
@@ -56,10 +59,16 @@ export default function AdminLayout({
     );
   }
 
+  if (isLogin) {
+    return (
+      <div className="overlay-scroll h-dvh overflow-x-hidden">{children}</div>
+    );
+  }
+
   return (
     <div className="admin-shell flex h-dvh flex-col overflow-hidden md:flex-row">
       <AdminNav />
-      <div className="overlay-scroll min-h-0 flex-1 px-4 py-8 sm:px-8">
+      <div className="overlay-scroll min-h-0 min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
         {children}
       </div>
     </div>
