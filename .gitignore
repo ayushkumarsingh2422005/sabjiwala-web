@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local / internal scripts (not published)
+/scripts/
+
 # vercel
 .vercel
 

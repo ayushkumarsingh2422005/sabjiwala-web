@@ -10,7 +10,7 @@ Future: native app (API-first from day one).
 
 | Role | Access |
 |------|--------|
-| **Customer** | Browse, cart, phone OTP login, order, pay, track |
+| **Customer** | Browse, cart, email+password login, order, pay, track |
 | **Admin** | Inventory, orders, partners, pricing, zones, Telegram alerts |
 | **Delivery Partner** | Assigned orders, status updates while delivering |
 
@@ -33,7 +33,7 @@ Future: native app (API-first from day one).
 - Home, category browse (Vegetables / Seeds), search & filters
 - Product detail (unit, price, stock, organic notes, images)
 - Cart + multi-address save
-- Phone OTP login / register (Brevo)
+- Email + password login / register
 - Checkout → COD + online (Razorpay: UPI / card / netbanking / wallets)
 - Order history + live status
 - Cancel request (pre-dispatch only)
@@ -55,7 +55,7 @@ Future: native app (API-first from day one).
 
 ### Delivery Partner Panel
 
-- Phone/password or OTP login
+- Email + password login
 - Today’s assigned orders + route list
 - Status: Assigned → Picked → Out for delivery → Delivered / Failed
 - Proof note / optional photo (Cloudinary)
@@ -66,7 +66,7 @@ Future: native app (API-first from day one).
 - Role-based auth + JWT/session
 - Order state machine + stock lock on paid order
 - Razorpay webhooks (verify payment, idempotent)
-- Brevo: OTP, order confirm, status mails (noreply)
+- Brevo: order confirm / status mails (noreply) — optional
 - Telegram bot for admin activity stream
 - Soft delete, audit timestamps
 - SEO basics + legal (Privacy, Terms, Refund)
@@ -90,7 +90,7 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 
 - [x] Brand tokens, typography, color, spacing (limited radius)
 - [x] High-fidelity screens (mock data, no backend):
-  - [x] Store: home, shop + filters, PDP, cart, checkout, orders, auth OTP, about
+  - [x] Store: home, shop + filters, PDP, cart, checkout, orders, email auth, about
   - [x] Admin: dashboard, products, inventory, orders, partners, settings
   - [x] Partner: login, order list, order detail + status actions
 - [x] Mobile + desktop layouts (incl. mobile nav)
@@ -98,20 +98,19 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 
 - **Exit met:** design system + screen set ready for Phase 2
 
-### Phase 2 — Foundation 🔄 IN PROGRESS
+### Phase 2 — Foundation ✅ COMPLETE
 
-- [x] Env: `.env.example` + `.env.local` (dummy keys — replace later)
+- [x] Env: `.env.example` + `.env.local`
 - [x] MongoDB connection (`lib/db.ts`)
 - [x] Schemas: User, Product, Category, Cart, Order, Address, Partner, Settings, Otp
-- [x] Auth helpers: JWT session cookie + phone OTP (Brevo mock `123456`)
-- [x] API: `/api/auth/send-otp`, `verify-otp`, `logout`, `me`, `/api/health`
-- [x] Cloudinary helper (mocks until real keys)
-- [x] Brevo helper (mock mode default)
+- [x] Auth: **email + password** for customer / admin / partner (JWT httpOnly cookie)
+- [x] API: `/api/auth/login`, `/api/auth/register`, `logout`, `me`, `/api/health`
+- [x] Cloudinary helper
+- [x] Brevo helper (transactional mail)
 - [x] Seed script: `npm run seed`
-- [x] Customer login UI wired to OTP APIs
-- [ ] Admin / partner login fully wired + password path polish
-- [ ] Confirm MongoDB running + seed + health green
-- **Exit:** login works for all 3 roles; empty shells wired to DB
+- [x] Login UIs wired for all 3 roles
+- [x] MongoDB connected · `/api/health` green
+- **Exit met:** foundation ready for Phase 3
 
 ### Phase 3 — Catalog & Inventory
 
@@ -147,7 +146,7 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 ### Phase 6 — Hardening & Launch
 
 - Dashboard metrics, low-stock alerts
-- Rate limits on OTP, webhook security
+- Rate limits on auth, webhook security
 - SEO, legal pages, error monitoring
 - Perf, image optimization, basic analytics
 - Deploy + env production checklist
@@ -169,7 +168,7 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 |---------|-----|
 | MongoDB | All data |
 | Cloudinary | Product + proof media |
-| Brevo | OTP + transactional mail |
+| Brevo | Transactional mail (optional) |
 | Razorpay | Online payments (UPI/card/NB/wallets) + refunds + webhooks; COD handled in-app |
 | Telegram Bot | Admin activity notifications |
 
@@ -196,4 +195,4 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 
 ---
 
-*Phase 1 complete. Next: Phase 2 — Foundation (MongoDB, auth, Cloudinary).*
+*Phase 1–2 complete. Next: Phase 3 — Catalog & Inventory.*

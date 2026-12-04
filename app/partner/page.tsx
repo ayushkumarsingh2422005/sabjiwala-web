@@ -19,9 +19,6 @@ export default function PartnerHomePage() {
   return (
     <div>
       <h1 className="font-display text-4xl text-ink">Today&apos;s runs</h1>
-      <p className="mt-2 text-sm text-ink-muted">
-        Update status as you deliver · no external courier apps
-      </p>
 
       <div className="mt-6 grid grid-cols-3 gap-3">
         {[

@@ -248,6 +248,55 @@ body::-webkit-scrollbar {
   filter: brightness(1.05);
 }
 
+.btn-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.75rem;
+  background: color-mix(in oklab, var(--danger) 16%, white);
+  color: var(--danger);
+  border: 1px solid color-mix(in oklab, var(--danger) 32%, white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background: color-mix(in oklab, var(--danger) 24%, white);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton {
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--line) 55%, white) 0%,
+    color-mix(in oklab, var(--line) 25%, white) 50%,
+    color-mix(in oklab, var(--line) 55%, white) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
 .table-grid {
   width: 100%;
   border-collapse: collapse;

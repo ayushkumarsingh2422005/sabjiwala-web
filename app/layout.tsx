@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Karla } from "next/font/google";
+import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="flex h-full flex-col overflow-hidden font-sans"
         suppressHydrationWarning
       >
-        {children}
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { formatInr, getProduct, products } from "@/lib/mock-data";
 import { ProductTile } from "@/components/store/ProductTile";
+import { ProductDetailSkeleton } from "@/components/ui/Skeleton";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -74,9 +75,6 @@ async function ProductContent({
               Add to cart
             </Link>
           </div>
-          <p className="mt-4 text-xs text-ink-muted">
-            UI only — cart & checkout wire up in later phases.
-          </p>
         </div>
       </div>
 
@@ -101,7 +99,7 @@ export default function ProductPage({
 }) {
   return (
     <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
-      <Suspense fallback={<p className="text-ink-muted">Loading product…</p>}>
+      <Suspense fallback={<ProductDetailSkeleton />}>
         <ProductContent params={params} />
       </Suspense>
     </div>

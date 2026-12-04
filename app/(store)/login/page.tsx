@@ -1,57 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { PasswordInput } from "@/components/ui/PasswordInput";
+import { PageLoader, Spinner } from "@/components/ui/Spinner";
+import { useToast } from "@/components/ui/Toast";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
-  const [step, setStep] = useState<"phone" | "otp">("phone");
-  const [phone, setPhone] = useState("");
-  const [otp, setOtp] = useState("");
+  const toast = useToast();
+  const searchParams = useSearchParams();
+  const [mode, setMode] = useState<"login" | "register">(
+    searchParams.get("mode") === "register" ? "register" : "login",
+  );
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [hint, setHint] = useState("");
 
-  async function sendOtp() {
-    setError("");
+  useEffect(() => {
+    setMode(searchParams.get("mode") === "register" ? "register" : "login");
+  }, [searchParams]);
+
+  async function submit() {
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/send-otp", {
+      const endpoint =
+        mode === "login" ? "/api/auth/login" : "/api/auth/register";
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ phone, role: "customer" }),
+        body: JSON.stringify({
+          email,
+          password,
+          name: mode === "register" ? name : undefined,
+          role: "customer",
+        }),
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.message || "Failed to send OTP");
-      setHint(
-        data.demoOtp
-          ? `Mock mode — use OTP ${data.demoOtp}`
-          : "OTP sent. Check your messages / Brevo.",
-      );
-      setStep("otp");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send OTP");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function verify() {
-    setError("");
-    setLoading(true);
-    try {
-      const res = await fetch("/api/auth/verify-otp", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ phone, code: otp, role: "customer" }),
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.message || "Invalid OTP");
+      if (!data.ok) throw new Error(data.message || "Failed");
+      toast.success(mode === "login" ? "Logged in" : "Account created");
       router.push("/orders");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Verification failed");
+      toast.error(err instanceof Error ? err.message : "Failed");
     } finally {
       setLoading(false);
     }
@@ -63,89 +56,115 @@ export default function LoginPage() {
         <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
           Customer access
         </p>
-        <h1 className="mt-2 font-display text-5xl text-ink">Login</h1>
-        <p className="mt-3 text-sm text-ink-muted">
-          Sign in with phone OTP. Brevo mock uses code{" "}
-          <strong>123456</strong> until you add real keys.
-        </p>
+        <h1 className="mt-2 font-display text-5xl text-ink">
+          {mode === "login" ? "Login" : "Create account"}
+        </h1>
 
         <div className="mt-8 border border-line bg-surface p-5 sm:p-6">
-          {step === "phone" ? (
+          <div className="mb-5 flex border border-line">
+            <button
+              type="button"
+              className={`flex-1 py-2 text-sm ${
+                mode === "login" ? "bg-ink text-white" : "bg-surface text-ink-muted"
+              }`}
+              onClick={() => setMode("login")}
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              className={`flex-1 py-2 text-sm ${
+                mode === "register"
+                  ? "bg-ink text-white"
+                  : "bg-surface text-ink-muted"
+              }`}
+              onClick={() => setMode("register")}
+            >
+              Register
+            </button>
+          </div>
+
+          {mode === "register" && (
             <>
-              <label className="text-sm font-medium" htmlFor="phone">
-                Phone number
-              </label>
-              <div className="mt-2 flex max-w-[240px]">
-                <span className="flex shrink-0 items-center border border-r-0 border-line bg-bg-deep px-2.5 text-sm text-ink-muted">
-                  +91
-                </span>
-                <input
-                  id="phone"
-                  className="input-field min-w-0"
-                  placeholder="98765 43210"
-                  inputMode="numeric"
-                  maxLength={10}
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                />
-              </div>
-              {error && <p className="mt-3 text-sm text-danger">{error}</p>}
-              <button
-                type="button"
-                className="btn btn-primary mt-6 w-full disabled:opacity-60"
-                disabled={loading || phone.length < 10}
-                onClick={sendOtp}
-              >
-                {loading ? "Sending…" : "Send OTP"}
-              </button>
-            </>
-          ) : (
-            <>
-              <p className="text-sm text-ink-muted">+91 {phone}</p>
-              <label className="mt-4 block text-sm font-medium" htmlFor="otp">
-                Enter 6-digit OTP
+              <label className="text-sm font-medium" htmlFor="name">
+                Name
               </label>
               <input
-                id="otp"
-                className="input-field mt-2 max-w-[180px] tracking-[0.35em]"
-                placeholder="••••••"
-                inputMode="numeric"
-                maxLength={6}
-                value={otp}
-                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+                id="name"
+                className="input-field mt-1 mb-3"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
               />
-              {hint && <p className="mt-2 text-xs text-leaf">{hint}</p>}
-              {error && <p className="mt-2 text-sm text-danger">{error}</p>}
-              <button
-                type="button"
-                className="btn btn-primary mt-6 w-full disabled:opacity-60"
-                disabled={loading || otp.length < 4}
-                onClick={verify}
-              >
-                {loading ? "Verifying…" : "Verify & continue"}
-              </button>
-              <button
-                type="button"
-                className="mt-3 w-full text-sm text-ink-muted hover:text-ink"
-                onClick={() => {
-                  setStep("phone");
-                  setOtp("");
-                  setError("");
-                }}
-              >
-                Change number
-              </button>
             </>
           )}
-        </div>
 
-        <p className="mt-6 text-center text-xs text-ink-muted">
-          Needs MongoDB running ·{" "}
-          <Link href="/api/health" className="underline">
-            /api/health
-          </Link>
-        </p>
+          <label className="text-sm font-medium" htmlFor="email">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            className="input-field mt-1"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@email.com"
+            autoComplete="email"
+          />
+
+          <label className="mt-3 block text-sm font-medium" htmlFor="password">
+            Password
+          </label>
+          <PasswordInput
+            id="password"
+            className="mt-1"
+            value={password}
+            onChange={setPassword}
+            placeholder="Min 6 characters"
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
+          />
+
+          {mode === "login" && (
+            <Link
+              href="/forgot-password"
+              className="mt-3 block text-right text-xs text-leaf hover:underline"
+            >
+              Forgot password?
+            </Link>
+          )}
+
+          <button
+            type="button"
+            className="btn btn-primary mt-6 w-full disabled:opacity-60"
+            disabled={loading || !email || password.length < 6}
+            onClick={submit}
+          >
+            {loading && (
+              <Spinner size="sm" className="border-white/30 border-t-white" />
+            )}
+            {loading
+              ? "Please wait…"
+              : mode === "login"
+                ? "Login"
+                : "Create account"}
+          </button>
+
+          <p className="mt-5 text-center text-xs text-ink-muted">
+            Delivery partner?{" "}
+            <Link href="/partner/login" className="text-leaf underline">
+              Partner login
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <LoginForm />
+    </Suspense>
   );
 }

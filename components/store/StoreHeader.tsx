@@ -3,30 +3,54 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import type { IconType } from "react-icons";
+import {
+  FiClipboard,
+  FiHome,
+  FiInfo,
+  FiLogIn,
+  FiMenu,
+  FiShoppingCart,
+  FiUser,
+  FiX,
+} from "react-icons/fi";
+import { LuCarrot, LuSprout } from "react-icons/lu";
 
-const links = [
-  { href: "/", label: "Home", match: (path: string) => path === "/" },
+const links: {
+  href: string;
+  label: string;
+  icon: IconType;
+  match: (path: string, type: string | null) => boolean;
+}[] = [
+  {
+    href: "/",
+    label: "Home",
+    icon: FiHome,
+    match: (path) => path === "/",
+  },
   {
     href: "/shop?type=vegetable",
     label: "Vegetables",
-    match: (path: string, type: string | null) =>
-      path === "/shop" && type === "vegetable",
+    icon: LuCarrot,
+    match: (path, type) => path === "/shop" && type === "vegetable",
   },
   {
     href: "/shop?type=seed",
     label: "Seeds",
-    match: (path: string, type: string | null) =>
-      path === "/shop" && type === "seed",
+    icon: LuSprout,
+    match: (path, type) => path === "/shop" && type === "seed",
   },
   {
     href: "/about",
     label: "About",
-    match: (path: string) => path === "/about",
+    icon: FiInfo,
+    match: (path) => path === "/about",
   },
   {
     href: "/orders",
     label: "Orders",
-    match: (path: string) => path === "/orders",
+    icon: FiClipboard,
+    match: (path) => path === "/orders",
   },
 ];
 
@@ -44,16 +68,18 @@ function DesktopNav() {
     <nav className="hidden items-center gap-1 text-sm md:flex lg:gap-2">
       {links.map((link) => {
         const active = link.match(pathname, type);
+        const Icon = link.icon;
         return (
           <Link
             key={link.href}
             href={link.href}
-            className={`px-2.5 py-1.5 transition-colors lg:px-3 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 transition-colors lg:px-3 ${
               active
                 ? "bg-ink text-white"
                 : "text-ink-muted hover:bg-white/60 hover:text-ink"
             }`}
           >
+            <Icon size={15} aria-hidden />
             {link.label}
           </Link>
         );
@@ -82,17 +108,19 @@ function MobileNav({
       <nav className="flex flex-col px-2 py-2">
         {links.map((link) => {
           const active = link.match(pathname, type);
+          const Icon = link.icon;
           return (
             <Link
               key={link.href}
               href={link.href}
               onClick={onClose}
-              className={`px-3 py-3 text-sm transition-colors ${
+              className={`inline-flex items-center gap-2 px-3 py-3 text-sm transition-colors ${
                 active
                   ? "bg-ink text-white"
                   : "text-ink-muted hover:bg-white/60 hover:text-ink"
               }`}
             >
+              <Icon size={16} aria-hidden />
               {link.label}
             </Link>
           );
@@ -105,8 +133,26 @@ function MobileNav({
 function HeaderInner() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
   const onCart = pathname === "/cart" || pathname === "/checkout";
   const onLogin = pathname === "/login";
+  const onProfile = pathname === "/profile";
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/auth/me");
+        const data = await res.json();
+        if (!cancelled) setLoggedIn(Boolean(data.ok && data.user));
+      } catch {
+        if (!cancelled) setLoggedIn(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-[#eef3ec]/95 backdrop-blur-md">
@@ -119,24 +165,7 @@ function HeaderInner() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
           >
-            <span className="sr-only">Menu</span>
-            <span className="flex w-4 flex-col gap-1">
-              <span
-                className={`h-0.5 w-full bg-ink transition-transform ${
-                  menuOpen ? "translate-y-1.5 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-full bg-ink transition-opacity ${
-                  menuOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-full bg-ink transition-transform ${
-                  menuOpen ? "-translate-y-1.5 -rotate-45" : ""
-                }`}
-              />
-            </span>
+            {menuOpen ? <FiX size={18} /> : <FiMenu size={18} />}
           </button>
           <Link
             href="/"
@@ -149,22 +178,40 @@ function HeaderInner() {
         <DesktopNav />
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/login"
-            className={`btn px-3 py-2 text-sm ${
-              onLogin ? "btn-dark" : "btn-ghost"
-            }`}
-          >
-            Login
-          </Link>
+          {!loggedIn && (
+            <Link
+              href="/login"
+              className={`btn inline-flex items-center gap-1.5 px-3 py-2 text-sm ${
+                onLogin ? "btn-dark" : "btn-ghost"
+              }`}
+            >
+              <FiLogIn size={14} aria-hidden />
+              Login
+            </Link>
+          )}
           <Link
             href="/cart"
-            className={`btn px-3 py-2 text-sm ${
+            className={`btn inline-flex items-center gap-1.5 px-3 py-2 text-sm ${
               onCart ? "btn-primary" : "btn-dark"
             }`}
           >
+            <FiShoppingCart size={14} aria-hidden />
             Cart · 3
           </Link>
+          {loggedIn && (
+            <Link
+              href="/profile"
+              aria-label="Profile"
+              title="Profile"
+              className={`inline-flex h-10 w-10 items-center justify-center border text-sm transition-colors ${
+                onProfile
+                  ? "border-ink bg-ink text-white"
+                  : "border-line bg-surface text-ink hover:border-leaf hover:text-leaf"
+              }`}
+            >
+              <FiUser size={18} aria-hidden />
+            </Link>
+          )}
         </div>
       </div>
 

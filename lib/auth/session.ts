@@ -4,7 +4,7 @@ import { getEnv } from "@/lib/env";
 
 export type SessionUser = {
   userId: string;
-  phone: string;
+  email: string;
   role: "customer" | "admin" | "partner";
   name?: string;
 };

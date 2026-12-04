@@ -1,18 +1,18 @@
 import Image from "next/image";
+import { FiPlus } from "react-icons/fi";
 import { formatInr, products } from "@/lib/mock-data";
 
 export default function AdminProductsPage() {
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-4xl text-ink">Products</h1>
-          <p className="mt-2 text-sm text-ink-muted">
-            Vegetables & seeds · Cloudinary media later
-          </p>
-        </div>
-        <button type="button" className="btn btn-primary">
-          Add product
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-display text-4xl text-ink">Products</h1>
+        <button
+          type="button"
+          className="btn btn-primary inline-flex items-center gap-1.5 py-2 text-sm"
+        >
+          <FiPlus size={16} aria-hidden />
+          Add
         </button>
       </div>
 

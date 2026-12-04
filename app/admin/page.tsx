@@ -10,9 +10,6 @@ export default function AdminDashboard() {
   return (
     <div>
       <h1 className="font-display text-4xl text-ink">Dashboard</h1>
-      <p className="mt-2 text-sm text-ink-muted">
-        Live ops overview · Telegram alerts mocked in Settings
-      </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[

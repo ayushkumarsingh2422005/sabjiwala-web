@@ -107,7 +107,7 @@ export default function HomePage() {
             },
             {
               title: "Pay with Razorpay",
-              copy: "UPI, cards, and netbanking. Phone OTP login — quick and secure.",
+              copy: "UPI, cards, netbanking, or COD. Email + password login.",
             },
           ].map((item, i) => (
             <div
@@ -217,7 +217,7 @@ export default function HomePage() {
               Ready to order?
             </h2>
             <p className="mt-2 text-ink-muted">
-              Login with your phone and checkout in minutes.
+              Login with email and checkout in minutes.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -225,7 +225,7 @@ export default function HomePage() {
               Start shopping
             </Link>
             <Link href="/login" className="btn btn-ghost">
-              Login
+              Login / Sign up
             </Link>
           </div>
         </div>

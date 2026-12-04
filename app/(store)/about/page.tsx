@@ -60,8 +60,8 @@ export default function AboutPage() {
               <span className="text-harvest">01</span> · Browse and add to cart
             </li>
             <li className="border-t border-line pt-4">
-              <span className="text-harvest">02</span> · Login with phone OTP, pay
-              via Razorpay
+              <span className="text-harvest">02</span> · Login with email, pay
+              via Razorpay or COD
             </li>
             <li className="border-t border-line pt-4">
               <span className="text-harvest">03</span> · A Nakai Organic partner
@@ -83,7 +83,7 @@ export default function AboutPage() {
             Shop now
           </Link>
           <Link href="/login" className="btn btn-ghost">
-            Login with phone
+            Login / Sign up
           </Link>
         </div>
       </section>

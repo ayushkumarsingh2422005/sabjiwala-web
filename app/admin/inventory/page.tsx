@@ -4,9 +4,6 @@ export default function AdminInventoryPage() {
   return (
     <div>
       <h1 className="font-display text-4xl text-ink">Inventory</h1>
-      <p className="mt-2 text-sm text-ink-muted">
-        Adjust stock · low-stock threshold mock: 50
-      </p>
 
       <div className="mt-8 space-y-3">
         {products.map((product) => {

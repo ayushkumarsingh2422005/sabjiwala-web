@@ -2,9 +2,6 @@ export default function AdminSettingsPage() {
   return (
     <div className="w-full">
       <h1 className="font-display text-4xl text-ink">Settings</h1>
-      <p className="mt-2 text-sm text-ink-muted">
-        Delivery rules, integrations preview
-      </p>
 
       <section className="mt-8 border border-line bg-white p-6">
         <h2 className="font-display text-2xl">Delivery</h2>
@@ -32,7 +29,11 @@ export default function AdminSettingsPage() {
         <ul className="mt-4 space-y-4 text-sm">
           {[
             { name: "Razorpay", detail: "Payments + webhooks", status: "UI only" },
-            { name: "Brevo", detail: "OTP + transactional mail", status: "UI only" },
+            {
+              name: "Brevo",
+              detail: "Transactional mail (welcome, reset, orders)",
+              status: "Live",
+            },
             { name: "Cloudinary", detail: "Product & proof media", status: "UI only" },
             {
               name: "Telegram bot",

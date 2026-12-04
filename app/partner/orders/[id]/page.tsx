@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { formatInr, orders } from "@/lib/mock-data";
+import { CardListSkeleton } from "@/components/ui/Skeleton";
 
 export function generateStaticParams() {
   return orders.map((order) => ({ id: order.id }));
@@ -89,7 +90,7 @@ export default function PartnerOrderDetailPage({
 }) {
   return (
     <div>
-      <Suspense fallback={<p className="text-ink-muted">Loading order…</p>}>
+      <Suspense fallback={<CardListSkeleton count={1} />}>
         <OrderDetail params={params} />
       </Suspense>
     </div>

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ProductTile } from "@/components/store/ProductTile";
+import { ShopSkeleton } from "@/components/ui/Skeleton";
 import { products, type ProductType } from "@/lib/mock-data";
 
 type ShopParams = {
@@ -202,13 +203,7 @@ export default function ShopPage({
   searchParams: Promise<ShopParams>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="flex h-full items-center justify-center text-ink-muted">
-          Loading shop…
-        </div>
-      }
-    >
+    <Suspense fallback={<ShopSkeleton />}>
       <ShopContent searchParams={searchParams} />
     </Suspense>
   );

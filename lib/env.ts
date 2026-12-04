@@ -8,9 +8,8 @@ const envSchema = z.object({
   BREVO_API_KEY: z.string().optional().default(""),
   BREVO_SENDER_EMAIL: z.string().optional().default("noreply@nakaiseed.com"),
   BREVO_SENDER_NAME: z.string().optional().default("Nakai Organic"),
-  BREVO_MOCK: z
-    .union([z.string(), z.undefined()])
-    .transform((v) => v !== "false"),
+  /** "true" forces mock; "false" forces live; unset = live when API key looks real */
+  BREVO_MOCK: z.string().optional().default(""),
   CLOUDINARY_CLOUD_NAME: z.string().optional().default(""),
   CLOUDINARY_API_KEY: z.string().optional().default(""),
   CLOUDINARY_API_SECRET: z.string().optional().default(""),
@@ -20,9 +19,12 @@ const envSchema = z.object({
   NEXT_PUBLIC_RAZORPAY_KEY_ID: z.string().optional().default(""),
   TELEGRAM_BOT_TOKEN: z.string().optional().default(""),
   TELEGRAM_ADMIN_CHAT_ID: z.string().optional().default(""),
+  ADMIN_EMAIL: z.string().optional().default("gianurao@gmail.com"),
   ADMIN_PHONE: z.string().optional().default("9999999999"),
   ADMIN_NAME: z.string().optional().default("Nakai Organic Admin"),
   ADMIN_PASSWORD: z.string().optional().default("admin123"),
+  PARTNER_EMAIL: z.string().optional().default("partner@nakaiseed.com"),
+  PARTNER_PASSWORD: z.string().optional().default("partner123"),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
@@ -41,5 +43,16 @@ export function getEnv(): AppEnv {
 }
 
 export function isBrevoMock() {
-  return getEnv().BREVO_MOCK !== false;
+  const flag = (process.env.BREVO_MOCK || "").trim().toLowerCase();
+  if (flag === "true" || flag === "1") return true;
+  if (flag === "false" || flag === "0") return false;
+
+  const key = getEnv().BREVO_API_KEY.trim();
+  if (!key) return true;
+  if (key.includes("dummy") || key.includes("replace")) return true;
+  return false;
+}
+
+export function isBrevoConfigured() {
+  return !isBrevoMock() && Boolean(getEnv().BREVO_API_KEY.trim());
 }

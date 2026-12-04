@@ -35,23 +35,23 @@ export function StoreFooter() {
         </div>
         <div>
           <p className="text-xs uppercase tracking-[0.14em] text-[#b9ad9c]">
-            Panels
+            Account
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <Link href="/admin">Admin</Link>
+              <Link href="/login">Customer login / sign up</Link>
             </li>
             <li>
-              <Link href="/partner">Delivery partner</Link>
+              <Link href="/partner/login">Partner login</Link>
             </li>
             <li>
-              <Link href="/login">Customer login</Link>
+              <Link href="/admin/login">Admin login</Link>
             </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-[#b9ad9c]">
-        UI preview · Phase 1 · Payments & OTP mock only
+        Nakai Organic · nakaiseed.com
       </div>
     </footer>
   );

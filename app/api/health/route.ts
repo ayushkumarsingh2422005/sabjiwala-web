@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { connectDb } from "@/lib/db";
-import { getEnv, isBrevoMock } from "@/lib/env";
+import { getEnv, isBrevoConfigured, isBrevoMock } from "@/lib/env";
 import { isCloudinaryConfigured } from "@/lib/cloudinary";
 
 export async function GET() {
@@ -17,7 +17,11 @@ export async function GET() {
     ok: db === "connected",
     app: env.NEXT_PUBLIC_APP_NAME,
     db,
-    brevoMock: isBrevoMock(),
+    brevo: isBrevoConfigured()
+      ? "live"
+      : isBrevoMock()
+        ? "mock"
+        : "unconfigured",
     cloudinary: isCloudinaryConfigured() ? "configured" : "dummy/mock",
   });
 }
