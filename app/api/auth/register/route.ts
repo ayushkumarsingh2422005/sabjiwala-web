@@ -6,7 +6,11 @@ import {
   hashPassword,
   normalizeEmail,
 } from "@/lib/auth/password";
-import { setSessionCookie } from "@/lib/auth/session";
+import {
+  createSessionToken,
+  sessionClientTtl,
+  setSessionCookie,
+} from "@/lib/auth/session";
 import { sendWelcomeMail } from "@/lib/brevo";
 import { User } from "@/models/User";
 
@@ -15,6 +19,8 @@ const bodySchema = z.object({
   password: z.string().min(6),
   name: z.string().optional(),
   phone: z.string().optional(),
+  /** "app" → long-lived Bearer token for native clients */
+  client: z.enum(["web", "app"]).optional().default("web"),
 });
 
 export async function POST(req: Request) {
@@ -42,14 +48,19 @@ export async function POST(req: Request) {
       active: true,
     });
 
-    await setSessionCookie({
+    const sessionUser = {
       userId: String(user._id),
       email: user.email,
-      role: "customer",
+      role: "customer" as const,
       name: user.name || undefined,
-    });
+    };
 
-    // Non-blocking welcome mail — signup should succeed even if Brevo fails.
+    const { ttl, expiresIn } = sessionClientTtl(body.client);
+    const token =
+      body.client === "app"
+        ? await createSessionToken(sessionUser, ttl)
+        : await setSessionCookie(sessionUser);
+
     void sendWelcomeMail({
       toEmail: user.email,
       toName: user.name || undefined,
@@ -59,6 +70,8 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       ok: true,
+      token,
+      expiresIn,
       user: {
         id: String(user._id),
         email: user.email,

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { PageLoader, Spinner } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
 import { formatInr } from "@/lib/money";
@@ -28,7 +28,7 @@ type OrderDetail = {
   amounts: { total: number; codFee: number };
 };
 
-export default function PartnerOrderDetailPage() {
+function PartnerOrderDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const toast = useToast();
@@ -206,5 +206,13 @@ export default function PartnerOrderDetailPage() {
         </p>
       </section>
     </div>
+  );
+}
+
+export default function PartnerOrderDetailRoute() {
+  return (
+    <Suspense fallback={<PageLoader label="Loading order" />}>
+      <PartnerOrderDetailPage />
+    </Suspense>
   );
 }

@@ -210,15 +210,18 @@ export async function finalizePaidOrder(orderId: string, paymentId: string) {
   order.paymentStatus = "paid";
   order.status = "Confirmed";
   order.razorpayPaymentId = paymentId;
-  if (!Array.isArray(order.statusHistory)) order.statusHistory = [];
-  const last = order.statusHistory[order.statusHistory.length - 1];
+  const history = (
+    Array.isArray(order.statusHistory) ? [...order.statusHistory] : []
+  ) as { status: string; at: Date; note?: string }[];
+  const last = history[history.length - 1];
   if (last?.status !== "Confirmed") {
-    order.statusHistory.push({
+    history.push({
       status: "Confirmed",
       at: new Date(),
       note: "Payment received",
     });
   }
+  order.set("statusHistory", history);
   await order.save();
 
   await clearCart(String(order.userId));

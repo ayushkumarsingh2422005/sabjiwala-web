@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { PageLoader } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
 import { formatInr } from "@/lib/money";
@@ -75,7 +75,7 @@ function OrderCard({ order }: { order: OrderRow }) {
   );
 }
 
-export default function AdminCustomerDetailPage() {
+function AdminCustomerDetailPage() {
   const params = useParams<{ id: string }>();
   const toast = useToast();
   const [loading, setLoading] = useState(true);
@@ -222,5 +222,13 @@ export default function AdminCustomerDetailPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function AdminCustomerDetailRoute() {
+  return (
+    <Suspense fallback={<PageLoader label="Loading customer" />}>
+      <AdminCustomerDetailPage />
+    </Suspense>
   );
 }

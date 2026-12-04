@@ -158,11 +158,39 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 
 ### Phase 7 — Future (post-launch)
 
-- Native mobile app (reuse APIs)
 - Coupons, subscriptions / weekly box
 - Reviews, push notifications
 - Advanced Telegram commands (reply / quick actions)
 - Invoices / GST reports
+
+### Phase 8 — Customer mobile app (next)
+
+Native **customer-only** app that reuses this backend’s APIs.
+
+**Auth (ready on API):**
+- [x] Login / register accept `client: "app"`
+- [x] Response includes `token` + `expiresIn` (180 days for app)
+- [x] All protected APIs accept `Authorization: Bearer <token>` (cookie still works for web)
+
+**App build checklist (when project link is provided):**
+- [ ] Scaffold customer app (Expo / React Native)
+- [ ] Secure token storage (SecureStore / Keychain)
+- [ ] Auth screens: login, register, forgot password
+- [ ] Catalog browse + product detail
+- [ ] Cart + checkout (COD + Razorpay)
+- [ ] Orders list + detail + track journey + delivery OTP
+- [ ] Profile + addresses
+- [ ] Point `API_BASE_URL` at production / staging web API
+- [ ] Push notifications (optional, later)
+
+**App API usage:**
+```
+POST /api/auth/login  { email, password, role: "customer", client: "app" }
+→ { ok, token, expiresIn, user }
+
+Authorization: Bearer <token>
+on /api/cart, /api/orders, /api/account/profile, …
+```
 
 ---
 
@@ -199,4 +227,4 @@ Placed → Paid → Confirmed → Assigned → Picked → Out for Delivery → D
 
 ---
 
-*Phase 1–5 complete. Next: Phase 6 — Hardening & Launch.*
+*Phase 1–5 complete. Auth ready for mobile (`client: "app"` + Bearer). Next: Phase 6 hardening and/or Phase 8 customer app when project link is shared.*

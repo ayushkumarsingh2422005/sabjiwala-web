@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { StoreChrome } from "@/components/store/StoreChrome";
 
 export default function StoreLayout({
@@ -5,5 +6,9 @@ export default function StoreLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <StoreChrome>{children}</StoreChrome>;
+  return (
+    <Suspense fallback={null}>
+      <StoreChrome>{children}</StoreChrome>
+    </Suspense>
+  );
 }
