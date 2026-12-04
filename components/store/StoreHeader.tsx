@@ -17,6 +17,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { LuCarrot, LuSprout } from "react-icons/lu";
+import { BrandLogo } from "@/components/BrandLogo";
 import { useCart } from "@/components/store/CartProvider";
 import { useToast } from "@/components/ui/Toast";
 
@@ -276,12 +277,13 @@ function HeaderInner() {
           >
             {menuOpen ? <FiX size={18} /> : <FiMenu size={18} />}
           </button>
-          <Link
+          <BrandLogo
             href="/"
-            className="min-w-0 truncate font-display text-lg tracking-tight text-ink sm:text-2xl"
-          >
-            Nakai Organic
-          </Link>
+            height={32}
+            priority
+            className="min-w-0"
+            wordmarkClassName="hidden font-display text-xl tracking-tight text-ink sm:inline sm:text-2xl"
+          />
         </div>
 
         <DesktopNav />

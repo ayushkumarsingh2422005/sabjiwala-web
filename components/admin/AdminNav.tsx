@@ -18,6 +18,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { MdStorefront } from "react-icons/md";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const links: { href: string; label: string; icon: IconType }[] = [
   { href: "/admin", label: "Dashboard", icon: FiGrid },
@@ -92,9 +93,12 @@ export function AdminNav() {
         >
           {open ? <FiX size={18} /> : <FiMenu size={18} />}
         </button>
-        <Link href="/admin" className="min-w-0 font-display text-lg text-ink">
-          Nakai Admin
-        </Link>
+        <BrandLogo
+          href="/admin"
+          height={28}
+          showWordmark={false}
+          label="Nakai Admin"
+        />
         <button
           type="button"
           onClick={() => void logout()}
@@ -116,8 +120,12 @@ export function AdminNav() {
           <aside className="absolute inset-y-0 left-0 flex w-[min(18rem,85vw)] flex-col border-r border-line bg-[#e8eee6] shadow-lg">
             <div className="flex items-center justify-between border-b border-line px-4 py-4">
               <div>
-                <p className="font-display text-xl text-ink">Nakai Organic</p>
-                <p className="text-xs uppercase tracking-[0.12em] text-ink-muted">
+                <BrandLogo
+                  href="/admin"
+                  height={34}
+                  wordmarkClassName="font-display text-lg text-ink"
+                />
+                <p className="mt-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
                   Admin
                 </p>
               </div>
@@ -156,10 +164,13 @@ export function AdminNav() {
 
       <aside className="hidden w-56 shrink-0 flex-col border-r border-line bg-[#e8eee6] md:flex">
         <div className="border-b border-line px-5 py-5">
-          <Link href="/admin" className="font-display text-2xl text-ink">
-            Nakai Organic
-          </Link>
-          <p className="mt-1 text-xs uppercase tracking-[0.12em] text-ink-muted">
+          <BrandLogo
+            href="/admin"
+            height={44}
+            className="flex-col items-start gap-1.5"
+            wordmarkClassName="font-display text-lg text-ink"
+          />
+          <p className="mt-1.5 text-xs uppercase tracking-[0.12em] text-ink-muted">
             Admin
           </p>
         </div>

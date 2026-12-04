@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FiLogOut, FiUser } from "react-icons/fi";
 import { MdStorefront } from "react-icons/md";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function PartnerNav({ displayName }: { displayName?: string }) {
   const router = useRouter();
@@ -17,14 +18,13 @@ export function PartnerNav({ displayName }: { displayName?: string }) {
   return (
     <header className="border-b border-line bg-[#e6ebe4]">
       <div className="flex min-h-14 w-full flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6 lg:px-8">
-        <div className="min-w-0">
-          <Link
+        <div className="flex min-w-0 items-center gap-2">
+          <BrandLogo
             href="/partner"
-            className="font-display text-lg text-ink sm:text-xl"
-          >
-            Nakai Organic
-          </Link>
-          <span className="ml-2 hidden text-xs uppercase tracking-[0.12em] text-ink-muted sm:inline">
+            height={30}
+            wordmarkClassName="hidden font-display text-lg text-ink sm:inline sm:text-xl"
+          />
+          <span className="hidden text-xs uppercase tracking-[0.12em] text-ink-muted sm:inline">
             Partner
           </span>
         </div>

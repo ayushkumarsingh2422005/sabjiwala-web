@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   },
   description:
     "Fresh organic vegetables and garden seeds from Nakai Organic. Shop at nakaiseed.com.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

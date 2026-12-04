@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { Spinner } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
@@ -36,7 +37,14 @@ export default function PartnerLoginPage() {
 
   return (
     <div className="w-full max-w-lg">
-      <p className="text-center text-xs uppercase tracking-[0.16em] text-ink-muted">
+      <div className="flex justify-center">
+        <BrandLogo
+          href="/"
+          height={48}
+          wordmarkClassName="font-display text-xl text-ink sm:text-2xl"
+        />
+      </div>
+      <p className="mt-3 text-center text-xs uppercase tracking-[0.16em] text-ink-muted">
         Delivery partner
       </p>
       <h1 className="mt-2 text-center font-display text-2xl text-ink sm:text-3xl md:text-4xl">

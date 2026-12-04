@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { PageLoader, Spinner } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
 
@@ -46,7 +47,12 @@ function ForgotPasswordForm() {
   return (
     <div className="flex min-h-[70vh] w-full flex-col items-center justify-center px-4 py-16 sm:px-6">
       <div className="w-full max-w-sm">
-        <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
+        <BrandLogo
+          href="/"
+          height={40}
+          wordmarkClassName="font-display text-xl text-ink"
+        />
+        <p className="mt-3 text-xs uppercase tracking-[0.16em] text-ink-muted">
           Account
         </p>
         <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl md:text-5xl">Reset password</h1>
